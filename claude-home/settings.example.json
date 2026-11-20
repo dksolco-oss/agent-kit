@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Read", "Edit", "Write", "Glob", "Grep", "WebFetch", "WebSearch", "Skill"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<PYTHON_EXE>\" -I \"<HOME>\\.claude\\hooks\\sharepoint_guard.py\" --mode claude",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"<HOME>\\.claude\\hooks\\block-grep.ps1\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "outputStyle": "Terse",
+  "effortLevel": "high"
+}

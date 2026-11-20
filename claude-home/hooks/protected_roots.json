@@ -1,0 +1,11 @@
+{
+  "_comment": "Edit for each machine. roots = regex alternatives for protected folders/sites (case-insensitive). The examples below match the self-test cases; keep them or rerun spguard_selftest.py after edits.",
+  "roots": [
+    "OneDrive(?:\\\\?[ ]|%20)-(?:\\\\?[ ]|%20)[\\w.]+",
+    "OneDriveSync\\b",
+    "Project Site - Documents|Team Site - Shared",
+    "\\$env:OneDrive\\w*|%OneDrive\\w*%|\\$\\{?OneDrive\\w*\\}?",
+    "[\\w.-]+\\.sharepoint\\.com"
+  ],
+  "blocked_scripts": "disabled-sharepoint-writers|retired-scripts|\\b(?:update_master|fix_vendor|fill_civil|fill_elec|fill_mech_plumb|apply_calllist)\\.ps1\\b"
+}
